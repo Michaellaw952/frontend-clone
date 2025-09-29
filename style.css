@@ -1,0 +1,184 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: #f9f9f9;
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(120deg, #6a11cb, #2575fc);
+  color: white;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: white;
+  color: #2575fc;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+  
+}
+
+.btn:hover {
+  background: #ddd;
+ 
+}
+
+/* Section styling */
+section {
+  padding: 60px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #2575fc;
+}
+
+/* Projects */
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.project-card h3 {
+  margin-bottom: 10px;
+  color: #6a11cb;
+}
+
+.project-card a {
+  color: #2575fc;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.project-card a:hover {
+  text-decoration: underline;
+}
+
+/* Contact */
+#contact p {
+  text-align: center;
+  margin-bottom: 10px;
+}
+/* ===== Animations & Transitions ===== */
+
+/* global transition helper */
+* { transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s ease; }
+
+/* Smooth scroll behavior for browsers that respect CSS */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hero entrance */
+.hero {
+  opacity: 0;
+  transform: translateY(20px) scale(0.995);
+  animation: heroIn 700ms ease-out forwards;
+  animation-delay: 200ms;
+}
+@keyframes heroIn {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Fade-up reveal used for sections and cards */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  animation: fadeUp 600ms cubic-bezier(.2,.9,.3,1) forwards;
+}
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Staggered children reveal helper (use on containers) */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.reveal-stagger.is-visible > * {
+  animation: fadeUp 560ms cubic-bezier(.2,.9,.3,1) forwards;
+  animation-delay: calc(var(--i) * 80ms);
+}
+
+/* Button micro-interaction */
+.btn {
+  transform: translateZ(0);
+  transition: transform 180ms cubic-bezier(.2,.9,.3,1), box-shadow 180ms;
+}
+.btn:hover, .btn:focus {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(37,117,252,0.14);
+}
+
+/* Project card hover / tilt */
+.project-card {
+  transition: transform 260ms cubic-bezier(.2,.9,.3,1), box-shadow 260ms;
+  transform-origin: center;
+  will-change: transform, box-shadow;
+}
+.project-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 12px 30px rgba(38,38,38,0.12);
+}
+
+/* Optional small image reveal inside the card */
+.project-card img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  opacity: 0;
+  transform: translateY(12px);
+}
+.project-card.is-visible img {
+  animation: fadeUp 520ms forwards;
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto; }
+}
